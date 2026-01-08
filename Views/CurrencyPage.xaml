@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage BackgroundColor="{StaticResource AppBackgroundColor}"
+    x:Class="PocketBudget.Views.CurrencyPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Title="Currency Converter">
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Green" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Entry Placeholder="Amount" Keyboard="Numeric" Text="{Binding Amount}" TextColor="DarkGreen" BackgroundColor="LightGreen" HorizontalTextAlignment="Center"/>
+        </Frame>
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Picker Title="From" ItemsSource="{Binding Currencies}" SelectedItem="{Binding FromCurrency}" TextColor="DarkGreen" BackgroundColor="LightGreen" HorizontalTextAlignment="Center"/>
+        </Frame>
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Picker Title="To" ItemsSource="{Binding Currencies}" SelectedItem="{Binding ToCurrency}" TextColor="DarkGreen" BackgroundColor="LightGreen" HorizontalTextAlignment="Center"/>
+        </Frame>
+        <Button Text="Convert" Command="{Binding ConvertCommand}"  TextColor="White" BackgroundColor="Green"/>
+        <Label Text="{Binding Result}" TextColor="Black" FontSize="24" HorizontalOptions="Center" />
+        <Button Text="Add Transaction" BackgroundColor="Green" TextColor="White" CornerRadius="8" Command="{Binding GoToAddTransactionCommand}" IsVisible="{Binding IsHuf}" />
+    </VerticalStackLayout>
+</ContentPage>
+
+    

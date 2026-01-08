@@ -1,0 +1,30 @@
+<ContentPage BackgroundColor="{StaticResource AppBackgroundColor}"
+    x:Class="PocketBudget.Views.AddTransactionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Title="Add Transaction">
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Green" StatusBarStyle="LightContent" />
+    </ContentPage.Behaviors>
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Entry Placeholder="Amount" TextColor="DarkGreen" BackgroundColor="LightGreen" Keyboard="Numeric" Text="{Binding Amount}" HorizontalTextAlignment="Center"/>
+        </Frame>
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Picker Title="Type" TextColor="DarkGreen" BackgroundColor="LightGreen" SelectedItem="{Binding Type}" HorizontalTextAlignment="Center">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Income</x:String>
+                        <x:String>Expense</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+        </Frame>
+        <Frame BackgroundColor="White" CornerRadius="8" Padding="0" HasShadow="False">
+            <Picker Title="Category" TextColor="DarkGreen" BackgroundColor="LightGreen" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" HorizontalTextAlignment="Center"/>
+        </Frame>
+        <Button Text="Save" TextColor="White" BackgroundColor="Green" Command="{Binding SaveCommand}"/>
+    </VerticalStackLayout>
+</ContentPage>
